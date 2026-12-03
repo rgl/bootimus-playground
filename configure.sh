@@ -274,7 +274,7 @@ function image_upload {
             # see https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/winpe-intro
             # see https://github.com/rgl/windows-pe-vagrant
             local image_distro="windows"
-            local image_url="https://github.com/rgl/windows-pe-vagrant/releases/download/v20260727/windows-pe-20260727-amd64.iso"
+            local image_url="https://github.com/rgl/windows-pe-vagrant/releases/download/v20261121/windows-pe-20261121-amd64.iso"
             local image_file="windows-pe-amd64.iso"
             local image_description="Windows PE"
             local image_boot_params=""

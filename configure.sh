@@ -265,7 +265,7 @@ function image_upload {
         almalinux-10)
             # see https://almalinux.org
             local image_distro="alma"
-            local image_url="http://mirrors.ptisp.pt/almalinux/10/BaseOS/x86_64/os/images/boot.iso"
+            local image_url="http://mirrors.webhs.pt/almalinux/10/BaseOS/x86_64/os/images/boot.iso"
             local image_file="almalinux-10-amd64.iso"
             local image_description="AlmaLinux 10"
             local image_boot_params="boot-params-almalinux-10.txt"

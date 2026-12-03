@@ -217,7 +217,7 @@ function image_upload {
         hello-world-debian-uki)
             # see https://github.com/rgl/hello-world-debian-uki
             local image_distro="debian"
-            local image_url="https://github.com/rgl/hello-world-debian-uki/releases/download/v0.0.1/hello-world.efi"
+            local image_url="https://github.com/rgl/hello-world-debian-uki/releases/download/v0.0.2/hello-world.efi"
             local image_file="hello-world-debian-uki.efi"
             local image_description="Hello World Debian UKI"
             local image_boot_params=""

@@ -1,4 +1,4 @@
-# syntax=docker/dockerfile:1.27
+# syntax=docker/dockerfile:1.29
 # see https://github.com/moby/buildkit/blob/master/frontend/dockerfile/docs/syntax.md
 
 FROM debian:13-slim AS build
@@ -21,8 +21,8 @@ git clone https://github.com/ipxe/ipxe.git .
 # NB ipxe does not do consistent releases, so we checkout a specific commit.
 # see https://github.com/ipxe/ipxe/discussions/679#discussioncomment-5214424.
 # see https://github.com/ipxe/ipxe/commit/12798ec29aa8a64d8675c4378b99f5fe28447afb 2026-03-06T15:48:55.000Z aka v2.0.0
-# see https://github.com/ipxe/ipxe/commit/9261ebe38af0c0b38ac332adeec125a518845013 2026-11-12T12:01:50.000Z
-git checkout 9261ebe38af0c0b38ac332adeec125a518845013
+# see https://github.com/ipxe/ipxe/commit/21f9cda4d5fdaa3ccb211bdc1e19ecad391fd6af 2026-11-25T12:29:03.000Z
+git checkout 21f9cda4d5fdaa3ccb211bdc1e19ecad391fd6af
 RUN_EOF
 RUN bash <<"RUN_EOF"
 set -euxo pipefail

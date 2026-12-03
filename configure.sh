@@ -277,7 +277,7 @@ function image_upload {
             local image_url="https://github.com/rgl/windows-pe-vagrant/releases/download/v20260727/windows-pe-20260727-amd64.iso"
             local image_file="windows-pe-amd64.iso"
             local image_description="Windows PE"
-            local image_boot_params="boot-params-windows-pe.txt"
+            local image_boot_params=""
             ;;
         windows-server-2025)
             # see https://learn.microsoft.com/en-us/windows-server/

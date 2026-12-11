@@ -21,8 +21,8 @@ git clone https://github.com/ipxe/ipxe.git .
 # NB ipxe does not do consistent releases, so we checkout a specific commit.
 # see https://github.com/ipxe/ipxe/discussions/679#discussioncomment-5214424.
 # see https://github.com/ipxe/ipxe/commit/12798ec29aa8a64d8675c4378b99f5fe28447afb 2026-03-06T15:48:55.000Z aka v2.0.0
-# see https://github.com/ipxe/ipxe/commit/21f9cda4d5fdaa3ccb211bdc1e19ecad391fd6af 2026-11-25T12:29:03.000Z
-git checkout 21f9cda4d5fdaa3ccb211bdc1e19ecad391fd6af
+# see https://github.com/ipxe/ipxe/commit/2a565762995e8c9267d9b883d257d79454b1adfa 2026-12-07T13:38:06.000Z
+git checkout 2a565762995e8c9267d9b883d257d79454b1adfa
 RUN_EOF
 RUN bash <<"RUN_EOF"
 set -euxo pipefail

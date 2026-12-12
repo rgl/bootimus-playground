@@ -6,6 +6,49 @@ My [Bootimus](https://github.com/garybowers/bootimus) playground.
 
 Install docker, libvirt, qemu, and terraform.
 
+Create the `br-lan` bridge to access the physical network:
+
+```bash
+sudo -i
+# review the configuration in the files at /etc/netplan and replace them all
+# with a single configuration file:
+ls -laF /etc/netplan
+upstream_interface='eth0'
+upstream_mac="$(ip link show $upstream_interface | perl -ne '/ether ([^ ]+)/ && print $1')"
+cat >/etc/netplan/00-config.yaml <<EOF
+network:
+  version: 2
+  renderer: networkd
+  ethernets:
+    eth0: {}
+  bridges:
+    br-lan:
+      # inherit the MAC address from the enslaved eth0 interface.
+      # NB this is required in machines that have intel AMT with shared IP
+      #    address to prevent announcing multiple MAC addresses (AMT and OS
+      #    eth0) for the same IP address.
+      macaddress: $upstream_mac
+      #link-local: []
+      dhcp4: true
+      #dhcp4: false
+      #addresses:
+      #  - 192.168.1.11/24
+      #routes:
+      #  - to: default
+      #    via: 192.168.1.254
+      #nameservers:
+      #  addresses:
+      #    - 192.168.1.254
+      #  search:
+      #    - lan
+      interfaces:
+        - $upstream_interface
+EOF
+rm -f /etc/netplan/50-cloud-init.yaml
+netplan apply
+exit
+```
+
 Verify that no other service is using the required ports:
 
 ```bash
@@ -43,8 +86,8 @@ Execute the bootimus server in foreground:
 # see https://github.com/garybowers/bootimus/blob/v0.1.82/Dockerfile
 # see https://hub.docker.com/r/garybowers/bootimus/tags
 bootimus_image="garybowers/bootimus:0.1.82"
-bootimus_bind_interface=""
-bootimus_host="localhost"
+bootimus_bind_interface="br-lan"
+bootimus_host="$(ip -4 addr show $bootimus_bind_interface | perl -ne '/inet ([^ \/]+)/ && print $1')"
 bootimus_url="http://${bootimus_host}:8081"
 bootimus_api_url="${bootimus_url}/api"
 bootimus_boot_url="http://${bootimus_host}:8080"

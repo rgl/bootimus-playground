@@ -2,7 +2,7 @@
 
 My [Bootimus](https://github.com/garybowers/bootimus) playground.
 
-## Usage (Ubuntu)
+## Usage (Ubuntu Desktop)
 
 Install docker, libvirt, qemu, and terraform.
 
@@ -18,7 +18,7 @@ upstream_mac="$(ip link show $upstream_interface | perl -ne '/ether ([^ ]+)/ && 
 cat >/etc/netplan/00-config.yaml <<EOF
 network:
   version: 2
-  renderer: networkd
+  renderer: NetworkManager
   ethernets:
     eth0: {}
   bridges:
@@ -46,6 +46,15 @@ network:
 EOF
 rm -f /etc/netplan/50-cloud-init.yaml
 netplan apply
+netplan get
+nmcli connection show
+nmcli connection show netplan-eth0
+nmcli connection show netplan-br-lan
+nmcli device show
+# NB verify that eth0 and br-lan show as unmanaged.
+#    they are managed by NetworkManager instead of
+#    systemd-networkd.
+networkctl list
 exit
 ```
 

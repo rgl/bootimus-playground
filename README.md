@@ -28,6 +28,12 @@ network:
       #    address to prevent announcing multiple MAC addresses (AMT and OS
       #    eth0) for the same IP address.
       macaddress: $upstream_mac
+      parameters:
+        # disable STP.
+        # NB this prevents a 15-to-30-second network delay every time the
+        #    bridge or a virtual machine boots up.
+        stp: false
+        forward-delay: 0
       #link-local: []
       dhcp4: true
       #dhcp4: false
